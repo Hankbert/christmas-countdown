@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Christmas vacation countdown</title>
+    <meta name="description" content="A countdown to Christmas vacation on December 17, 2026, at 4:30 p.m. Eastern.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#101820">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23140e12'/%3E%3Cpath d='M16 5c2.2 3.2 3.2 4.6 3.2 6.4a3.2 3.2 0 1 1-6.4 0C12.8 9.6 13.8 8.2 16 5z' fill='%23ffb347'/%3E%3Crect x='14.2' y='15.2' width='3.6' height='10' rx='1' fill='%23f3d7a8'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+    <!-- Empty on purpose. A later 3D scene can mount here and stay behind the page. -->
+    <div id="background-slot" class="background-slot" aria-hidden="true"></div>
+    <div id="weather" class="weather" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel" aria-labelledby="headline">
+        <div class="garland" aria-hidden="true"></div>
+        <p class="kicker">Christmas vacation</p>
+        <h1 id="headline">Christmas vacation</h1>
+        <p id="subhead">Counting down to 4:30 p.m. Eastern on December 17, 2026.</p>
+        <p class="when">
+          <time id="when" datetime="2026-12-17T16:30:00-05:00">
+            <span id="when-date">December 17, 2026</span>
+            <span id="when-clock">4:30 p.m. Eastern</span>
+          </time>
+        </p>
+
+        <div id="digits" class="units" aria-hidden="true">
+          <div class="branch"></div>
+          <div class="unit">
+            <div class="swing">
+              <span class="string"></span>
+              <div class="ornament"><span class="num" id="num-days" data-digits="2">--</span></div>
+            </div>
+            <span class="unit-label" id="label-days">days</span>
+          </div>
+          <div class="unit">
+            <div class="swing">
+              <span class="string"></span>
+              <div class="ornament"><span class="num" id="num-hours" data-digits="2">--</span></div>
+            </div>
+            <span class="unit-label" id="label-hours">hours</span>
+          </div>
+          <div class="unit">
+            <div class="swing">
+              <span class="string"></span>
+              <div class="ornament"><span class="num" id="num-minutes" data-digits="2">--</span></div>
+            </div>
+            <span class="unit-label" id="label-minutes">minutes</span>
+          </div>
+          <div class="unit">
+            <div class="swing">
+              <span class="string"></span>
+              <div class="ornament"><span class="flame"></span><span class="num" id="num-seconds" data-digits="2">--</span></div>
+            </div>
+            <span class="unit-label" id="label-seconds">seconds</span>
+          </div>
+        </div>
+        <p id="summary" class="visually-hidden" aria-live="polite"></p>
+
+        <div class="path-wrap">
+          <div class="path">
+            <div id="candles" class="candles" aria-hidden="true"></div>
+            <div id="door" class="door" data-state="shut" aria-hidden="true">
+              <span class="door-leaf"></span>
+            </div>
+          </div>
+          <p id="path-caption" class="caption">Candles mark the way to December 17.</p>
+        </div>
+        <p id="weather-chip" class="chip" hidden></p>
+      </section>
+
+      <section class="panel verse" aria-labelledby="verse-label">
+        <h2 id="verse-label">Today's verse</h2>
+        <blockquote>
+          <p id="verse-text"></p>
+        </blockquote>
+        <p class="ref"><cite id="verse-ref"></cite> <span class="translation">King James Version</span></p>
+        <p id="verse-why" class="why"></p>
+      </section>
+
+      <noscript>
+        <p class="panel noscript">Christmas vacation begins December 17, 2026, at 4:30 p.m. Eastern. The live countdown needs JavaScript.</p>
+      </noscript>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
