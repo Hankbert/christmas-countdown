@@ -11,6 +11,7 @@ import {
 } from "./time.js";
 import { verseFor } from "./verses.js";
 import { fetchThorndaleWeather, formatWeather } from "./weather.js";
+import { startBackground } from "./background.js";
 
 const COOL = {
   "sky-top": [88, 104, 150],
@@ -67,6 +68,7 @@ const summary = document.querySelector("#summary");
 const candles = document.querySelector("#candles");
 const door = document.querySelector("#door");
 const pathCaptionEl = document.querySelector("#path-caption");
+const backgroundSlot = document.querySelector("#background-slot");
 const weatherLayer = document.querySelector("#weather");
 const weatherChip = document.querySelector("#weather-chip");
 const verseText = document.querySelector("#verse-text");
@@ -93,6 +95,7 @@ let lastVerseKey = "";
 let lastSummaryKey = "";
 let lastTone = "";
 let weatherState = null;
+let background = { sync() {}, stop() {} };
 
 function mix(from, to, t) {
   return from.map((value, index) => Math.round(value + (to[index] - value) * t));
@@ -254,6 +257,7 @@ function paint(nowMs) {
     document.title = `${scene.days}d ${pad(scene.hours)}h ${pad(scene.minutes)}m ${pad(scene.seconds)}s · Christmas vacation`;
   }
   paintWeatherLayer();
+  background.sync(scene);
 }
 
 function renderWhen() {
@@ -305,13 +309,22 @@ function startClock() {
   tick();
 }
 
+function bootBackground() {
+  startBackground(backgroundSlot).then((handle) => {
+    background = handle;
+    handle.sync(sceneFor(Date.now()));
+  });
+}
+
 buildCandles();
 renderWhen();
 startClock();
 loadWeather();
+bootBackground();
 motionQuery.addEventListener("change", () => {
   weatherSignature = "";
   paintWeatherLayer();
+  bootBackground();
 });
 window.addEventListener("resize", () => {
   weatherSignature = "";
