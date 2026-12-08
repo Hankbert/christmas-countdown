@@ -23,18 +23,18 @@
 }
 
 :root {
-  --sky-top: 7 16 28;
-  --sky-mid: 16 36 56;
-  --sky-bottom: 20 52 72;
-  --ink: 236 244 250;
-  --muted: 186 208 222;
-  --gold: 198 218 230;
-  --flame: 214 232 244;
-  --ball-hi: 22 62 86;
-  --ball-lo: 8 20 32;
-  --glow: 70 130 160;
-  --moon: 214 232 246;
-  --panel: 8 16 26;
+  --sky-top: 88 104 150;
+  --sky-mid: 118 138 176;
+  --sky-bottom: 156 172 196;
+  --ink: 248 249 252;
+  --muted: 220 226 234;
+  --gold: 226 218 200;
+  --flame: 236 228 214;
+  --ball-hi: 96 122 162;
+  --ball-lo: 70 86 118;
+  --glow: 168 190 214;
+  --moon: 244 246 252;
+  --panel: 96 104 132;
   --warmth: 0.2;
   --moon-y: 18%;
   --star: 0.75;
@@ -108,7 +108,7 @@ body {
 
 .weather.overcast,
 .weather.rain {
-  background: linear-gradient(180deg, rgb(70 78 88 / 0.38), rgb(28 32 40 / 0.16) 42%, transparent 72%);
+  background: linear-gradient(180deg, rgb(236 240 244 / 0.08), rgb(226 232 238 / 0.03) 50%, transparent 70%);
 }
 
 .flake,
@@ -163,7 +163,7 @@ main {
   border: 1px solid rgb(var(--gold) / 0.28);
   border-radius: 1.4rem;
   padding: 1.25rem 1.1rem 1.35rem;
-  box-shadow: 0 18px 50px rgb(0 0 0 / 0.28);
+  box-shadow: 0 14px 36px rgb(48 36 56 / 0.16);
 }
 
 .panel + .panel,
@@ -174,9 +174,9 @@ main {
 body.is-festive .panel,
 body.is-off .panel {
   box-shadow:
-    0 0 0 1px rgb(var(--gold) / 0.38),
-    0 22px 50px rgb(0 0 0 / 0.34),
-    0 0 70px rgb(var(--glow) / 0.22);
+    0 0 0 1px rgb(var(--gold) / 0.45),
+    0 16px 36px rgb(90 40 28 / 0.16),
+    0 0 72px rgb(var(--glow) / 0.32);
 }
 
 .garland {
