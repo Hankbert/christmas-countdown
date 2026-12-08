@@ -380,6 +380,7 @@ body.is-off h1 {
 }
 
 .candles {
+  --gleam: 1.4rem;
   position: relative;
   display: grid;
   grid-template-columns: repeat(17, minmax(0, 1fr));
@@ -404,15 +405,15 @@ body.is-off h1 {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -20%;
-  width: 1.4rem;
+  left: 0;
+  width: var(--gleam);
   background: linear-gradient(90deg, transparent, rgb(var(--gold) / 0.75), transparent);
-  animation: gleam 7.5s linear infinite;
+  animation: gleam 15s linear infinite;
 }
 
 @keyframes gleam {
-  from { left: -15%; }
-  to { left: 100%; }
+  from { left: 0; }
+  to { left: calc(100% - var(--gleam)); }
 }
 
 .candle {
